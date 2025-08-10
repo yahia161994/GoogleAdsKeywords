@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>OpenAI Keywords Tool</title>
+</head>
+<body>
+  <h1>Keyword Generator</h1>
+  <textarea id="prompt" placeholder="Enter your topic"></textarea><br>
+  <button onclick="generate()">Generate</button>
+  <pre id="result"></pre>
+
+  <script>
+    async function generate() {
+      const prompt = document.getElementById('prompt').value;
+      const res = await fetch('http://localhost:3000/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt })
+      });
+      const data = await res.json();
+      document.getElementById('result').innerText = data.result;
+    }
+  </script>
+</body>
+</html>
